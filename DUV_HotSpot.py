@@ -101,11 +101,12 @@ def main(context):
     bpy.ops.mesh.mark_seam(clear=False)
     bpy.ops.mesh.select_all(action='DESELECT')
 
-    for edge in bm.edges:
-        if edge.seam or edge.smooth == False:
-            edge.select = True
+    if not context.scene.duv_hotspot_preserve_uvs:
+        for edge in bm.edges:
+            if edge.seam or edge.smooth == False:
+                edge.select = True
 
-    bpy.ops.mesh.edge_split(type='EDGE')
+        bpy.ops.mesh.edge_split(type='EDGE')
     bpy.ops.mesh.select_all(action='DESELECT')
 
     
@@ -125,7 +126,8 @@ def main(context):
     #PREPROCESS - find islands
 
     #create UV islands using blender unwrap
-    bpy.ops.uv.unwrap(method='CONFORMAL', margin=1.0)
+    if not context.scene.duv_hotspot_preserve_uvs:
+        bpy.ops.uv.unwrap(method='CONFORMAL', margin=1.0)
     #list islands
     #iterate using select linked uv
 
@@ -192,14 +194,16 @@ def main(context):
                 ymax2 = max(ymax2, vert[uv_layer].uv.y)
       
         #try fitting selection to square
-        is_rect = DUV_Utils.square_fit(context)
-        if is_rect is False:
+        is_rect = False
+        if not context.scene.duv_hotspot_preserve_uvs:
+            is_rect = DUV_Utils.square_fit(context)
+            if is_rect is False:
+                
+                #return {'FINISHED'}
             
-            #return {'FINISHED'}
-        
-            bmesh.update_edit_mesh(obj.data)
-            bpy.ops.uv.unwrap(method='CONFORMAL', margin=0.001)
-            uv_layer = bm.loops.layers.uv.verify()
+                bmesh.update_edit_mesh(obj.data)
+                bpy.ops.uv.unwrap(method='CONFORMAL', margin=0.001)
+                uv_layer = bm.loops.layers.uv.verify()
 
         #rotate to world angle here:
         DUV_Utils.get_orientation(context)

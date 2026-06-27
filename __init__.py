@@ -260,6 +260,10 @@ class DREAMUV_PT_uv(bpy.types.Panel):
 
         col.separator()
         row = col.row(align = True)
+        row.prop(context.scene, "duv_hotspot_preserve_uvs", text="Preserve UV Shape")
+
+        col.separator()
+        row = col.row(align = True)
         row.operator("view3d.dreamuv_hotspotter", text="HotSpot", icon="SHADERFX")
         row.prop(context.scene, "duv_useorientation", icon="EVENT_W", text="")
         row.prop(context.scene, "duv_usemirrorx", icon="EVENT_X", text="")
@@ -434,6 +438,7 @@ def register():
     bpy.types.Scene.duvhotspotscale = bpy.props.FloatProperty (name = "duvhotspotscale",default = 1.0,description = "Hotspotting scale multiplier")
     bpy.types.Scene.duv_hotspotmaterial = bpy.props.PointerProperty (name="duv_hotspotmaterial",type=bpy.types.Material,poll=poll_material,description="Hotspot material")
     bpy.types.Scene.duv_hotspotuseinset = bpy.props.BoolProperty (name = "duv_hotspotuseinset",default = False,description = "Use inset when hotspotting")
+    bpy.types.Scene.duv_hotspot_preserve_uvs = bpy.props.BoolProperty (name = "Preserve UV Shape",default = False,description = "Do not auto-unwrap or force to grid. Use existing UV bounding box.")
     bpy.types.Scene.hotspotinsetpixels = bpy.props.FloatProperty (name = "hotspot inset pixel amount",default = 1.0,description = "")
     bpy.types.Scene.hotspotinsettexsize = bpy.props.FloatProperty (name = "hotspot texture size",default = 1024.0,description = "")
     bpy.types.Scene.duv_experimentaltools = bpy.props.BoolProperty (name = "duv_experimentaltools",default = False,description = "Show experimental tools")
