@@ -83,7 +83,7 @@ class DUVUVToolsPreferences(bpy.types.AddonPreferences):
 # This should get its own py file
 class DREAMUV_PT_uv(bpy.types.Panel):
     """DreamUV Tools Panel Test!"""
-    bl_label = "DreamUV"
+    bl_label = "Utils"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
     bl_category = 'DreamUV'
@@ -208,10 +208,6 @@ class DREAMUV_PT_uv(bpy.types.Panel):
         col = box.column(align=True)
         col.label(text="HotSpot Tool:")
         
-        #row.label(text="Atlas Object:")
-        #row.prop_search(context.scene, "subrect_atlas", context.scene, "objects", text="", icon="MOD_MULTIRES")
-        #row = col.row(align = True)
-        
         col.separator()
         
         radiobutton = (
@@ -229,10 +225,8 @@ class DREAMUV_PT_uv(bpy.types.Panel):
         listsize = 1
         col.prop(context.scene, "atlas_list_size", text="atlas count:")
         
-        
         while listsize <= context.scene.atlas_list_size:
             row = col.row(align = True)      
-            #row.prop(context.scene, "duv_hotspot_atlas1", icon="IPO_SINE", text="")
             if radiobutton[listsize]: 
                 op = row.operator("view3d.dreamuv_pushhotspot", text="", icon="RADIOBUT_ON")
             if not radiobutton[listsize]: 
@@ -247,10 +241,6 @@ class DREAMUV_PT_uv(bpy.types.Panel):
         row.label(text="Atlas Scale:")
         row.prop(context.scene, "duvhotspotscale", text="")
         row = col.row(align = True)
-        #row.label(text="Hotspot material:")
-        #row.prop_search(context.scene, "duv_hotspotmaterial", bpy.data, "materials", text="")
-        
-        
         
         row = col.row(align = True)
         row.prop(context.scene, "duv_hotspotuseinset", icon="FULLSCREEN_EXIT", text="inset")
@@ -271,6 +261,7 @@ class DREAMUV_PT_uv(bpy.types.Panel):
         row.prop(context.scene, "duv_autoboxmap", icon="EVENT_B", text="")
         row.prop(context.scene, "duv_hotspot_uv1", icon="IPO_SINE", text="")
         row.prop(context.scene, "duv_hotspot_uv2", icon="IPO_QUAD", text="")
+
 
         #trim
         col.separator()
@@ -381,9 +372,27 @@ class DREAMUV_PT_uv(bpy.types.Panel):
 def prefs():
     return bpy.context.preferences.addons[__name__].preferences
 
+class DREAMUV_PT_texture(bpy.types.Panel):
+    """DreamUV Texture Panel"""
+    bl_label = "Texture"
+    bl_space_type = 'VIEW_3D'
+    bl_region_type = 'UI'
+    bl_category = 'DreamUV'
+
+    def draw(self, context):
+        layout = self.layout
+        box = layout.box()
+        col = box.column(align=True)
+        
+        # Big simple sleek button
+        row = col.row()
+        row.scale_y = 2.0
+        row.operator("view3d.dreamuv_hotspotter", text="Texture", icon="SHADERFX")
+
 classes = (
     DUVUVToolsPreferences,
     DREAMUV_PT_uv,
+    DREAMUV_PT_texture,
     DUV_UVTranslate.DREAMUV_OT_uv_translate,
     DUV_UVTranslate.DREAMUV_OT_uv_translate_step,
     DUV_UVRotate.DREAMUV_OT_uv_rotate,
